@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "../src/pages/LoginPage/LoginPage.jsx";
 import RegisterPage from "../src/pages/RegisterPage/RegisterPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
 
 export default function App() {
   return (
@@ -11,12 +12,21 @@ export default function App() {
         {/* Public routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        {/* <Route path="/admin" element={<AdminPage />} /> */}
         <Route
           path="/quiz"
           element={
-            // <ProtectedRoute requireTerms>
-            <QuizPage />
-            // </ProtectedRoute>
+            <ProtectedRoute requireTerms>
+              <QuizPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute requireTerms adminOnly>
+              <AdminPage />
+            </ProtectedRoute>
           }
         />
         <Route path="/" element={<Navigate to="/quiz" replace />} />

@@ -1,7 +1,11 @@
 import { CheckCircle2, Circle, Clock, ChevronRight } from "lucide-react";
-import { modules } from "../../data/modules";
+// import { modules } from "../../data/modules";
 
-function ModuleItem({ mod, isActive, isComplete, onClick }) {
+function ModuleItem({ mod, isActive, onClick }) {
+  const isComplete = mod.progress?.is_complete;
+  const status = mod.progress?.quiz_status ?? "not_started";
+  const attempts = mod.progress?.total_attempts ?? 0;
+
   return (
     <button
       onClick={() => onClick(mod.id)}
@@ -41,10 +45,17 @@ function ModuleItem({ mod, isActive, isComplete, onClick }) {
         </p>
         <div className="flex items-center gap-1.5 mt-1">
           <Clock size={10} className="text-ink-muted" />
-          <span className="text-[11px] text-ink-muted">{mod.duration}</span>
+          <span className="text-[11px] text-ink-muted">
+            {mod.video_duration_label}
+          </span>
           {isComplete && (
             <span className="ml-1 text-[10px] font-semibold text-success-text bg-success-light border border-success/20 rounded px-1.5 py-0.5">
               Done
+            </span>
+          )}
+          {!isComplete && status === "failed" && attempts > 0 && (
+            <span className="text-[10px] font-semibold text-danger-text bg-danger-light border border-danger/20 rounded px-1.5 py-0.5">
+              Attempted
             </span>
           )}
           {isActive && !isComplete && (
@@ -66,14 +77,15 @@ function ModuleItem({ mod, isActive, isComplete, onClick }) {
 }
 
 export default function ModuleSidebar({
+  modules,
   activeModuleId,
-  isComplete,
   onSelect,
   isOpen,
   onClose,
   completedCount,
   totalModules,
 }) {
+  console.log(totalModules, completedCount);
   const progressPercent = Math.round((completedCount / totalModules) * 100);
   return (
     <>
@@ -95,14 +107,14 @@ export default function ModuleSidebar({
         `}
       >
         {/* Header */}
-        <div className="px-4 py-4 border-b border-surface-border">
+        {/* <div className="px-4 py-4 border-b border-surface-border">
           <p className="text-[10px] font-semibold text-ink-muted tracking-[1.8px] uppercase">
             Course Modules
           </p>
           <p className="text-xs text-ink-muted mt-1">
             {modules.length} modules · Safety Certification
           </p>
-        </div>
+        </div> */}
 
         {/* Module list */}
         <nav className=" overflow-y-auto py-2 ">
@@ -111,11 +123,7 @@ export default function ModuleSidebar({
               key={mod.id}
               mod={mod}
               isActive={mod.id === activeModuleId}
-              isComplete={isComplete(mod.id)}
-              onClick={(id) => {
-                // onSelect(id);
-                onClose();
-              }}
+              onClick={onSelect}
             />
           ))}
         </nav>

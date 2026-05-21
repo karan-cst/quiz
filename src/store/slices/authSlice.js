@@ -101,7 +101,7 @@ const initialState = {
   fieldErrors: null, // array of { field, message } from validation
 
   // ── App init ──────────────────────────────────────────────────────────
-  isInitialized: false, // true after first fetchMe attempt (prevents flicker)
+  // isInitialized: false, // true after first fetchMe attempt (prevents flicker)
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -136,6 +136,7 @@ const authSlice = createSlice({
         state.loading.register = false;
         state.user = payload.user;
         state.isAuthenticated = true;
+        // state.isInitialized = true;
       })
       .addCase(registerUser.rejected, (state, { payload }) => {
         state.loading.register = false;
@@ -166,29 +167,29 @@ const authSlice = createSlice({
         state.loading.logout = true;
       })
       .addCase(logoutUser.fulfilled, (state) => {
-        return { ...initialState, isInitialized: true }; // full reset
+        return { ...initialState }; // full resetisInitialized: true
       })
       .addCase(logoutUser.rejected, (state) => {
-        return { ...initialState, isInitialized: true }; // still clear on failure
+        return { ...initialState }; // still clear on failure isInitialized: true
       });
 
     // ── Fetch Me (app init) ─────────────────────────────────────────────
-    builder
-      .addCase(fetchMe.pending, (state) => {
-        state.loading.fetchMe = true;
-      })
-      .addCase(fetchMe.fulfilled, (state, { payload }) => {
-        state.loading.fetchMe = false;
-        state.user = payload.user;
-        state.isAuthenticated = true;
-        state.isInitialized = true;
-      })
-      .addCase(fetchMe.rejected, (state) => {
-        state.loading.fetchMe = false;
-        state.isAuthenticated = false;
-        state.user = null;
-        state.isInitialized = true;
-      });
+    // builder
+    //   .addCase(fetchMe.pending, (state) => {
+    //     state.loading.fetchMe = true;
+    //   })
+    //   .addCase(fetchMe.fulfilled, (state, { payload }) => {
+    //     state.loading.fetchMe = false;
+    //     state.user = payload.user;
+    //     state.isAuthenticated = true;
+    //     state.isInitialized = true;
+    //   })
+    //   .addCase(fetchMe.rejected, (state) => {
+    //     state.loading.fetchMe = false;
+    //     state.isAuthenticated = false;
+    //     state.user = null;
+    //     state.isInitialized = true;
+    //   });
 
     // ── Accept Terms ────────────────────────────────────────────────────
     builder
@@ -214,7 +215,7 @@ export const { clearAuth, clearErrors } = authSlice.actions;
 
 export const selectUser = (state) => state.auth.user;
 export const selectIsAuthenticated = (state) => state.auth.isAuthenticated;
-export const selectIsInitialized = (state) => state.auth.isInitialized;
+// export const selectIsInitialized = (state) => state.auth.isInitialized;
 export const selectAuthError = (state) => state.auth.error;
 export const selectFieldErrors = (state) => state.auth.fieldErrors;
 export const selectAuthLoading = (key) => (state) => state.auth.loading[key];

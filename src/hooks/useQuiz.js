@@ -21,7 +21,7 @@ export function useQuiz(questions) {
     (index) => {
       if (!submitted) setSelected(index);
     },
-    [submitted]
+    [submitted],
   );
 
   const submit = useCallback(() => {
@@ -30,7 +30,10 @@ export function useQuiz(questions) {
   }, [selected]);
 
   const next = useCallback(() => {
-    const newAnswers = [...answers, { selected, correct: questions[currentIndex].ans }];
+    const newAnswers = [
+      ...answers,
+      { selected, correct: questions[currentIndex].ans },
+    ];
     setAnswers(newAnswers);
 
     if (currentIndex < questions.length - 1) {

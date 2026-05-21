@@ -81,8 +81,8 @@ export default function LoginPage() {
 
     // Determine type so backend knows what field to look up
     const payload = isEmail(identifier)
-      ? { email: identifier.trim().toLowerCase() }
-      : { mobile: identifier.replace(/\s/g, "") };
+      ? { identifier: identifier.trim().toLowerCase() }
+      : { identifier: identifier.replace(/\s/g, "") };
 
     dispatch(loginUser(payload));
   };
@@ -105,7 +105,7 @@ export default function LoginPage() {
         <div className="card p-8 shadow-2xl shadow-black/40">
           {/* Logo */}
           <div className="flex items-center justify-center mb-8">
-            <img src="../../../public/logo.png" width={100} alt="" />
+            <img src="../../../public/logo.png" width={140} alt="" />
             {/* <div className="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-lg shadow-brand/30">
               <ShieldCheck size={18} className="text-surface" />
             </div>

@@ -95,7 +95,7 @@ export default function RegisterPage() {
 
     dispatch(
       registerUser({
-        name: form.name.trim(),
+        fullName: form.name.trim(),
         email: form.email.trim().toLowerCase(),
         mobile: form.mobile.replace(/\s/g, ""),
       }),
@@ -119,7 +119,7 @@ export default function RegisterPage() {
         <div className="card p-8 shadow-2xl shadow-black/40">
           {/* Logo */}
           <div className="flex items-center justify-center mb-5">
-            <img src="../../../public/logo.png" width={100} alt="" />
+            <img src="../../../public/logo.png" width={140} alt="" />
             {/* <div className="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-lg shadow-brand/30">
               <ShieldCheck size={18} className="text-surface" />
             </div>

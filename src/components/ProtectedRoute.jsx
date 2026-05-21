@@ -2,8 +2,8 @@ import { Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
   selectIsAuthenticated,
-  selectIsInitialized,
   selectHasAcceptedTerms,
+  selectUser,
 } from "../store/slices/authSlice.js";
 
 /** Spinner shown while fetchMe is in flight on app boot */
@@ -26,12 +26,16 @@ function FullPageSpinner() {
  *   <Route path="/quiz" element={<ProtectedRoute><QuizPage /></ProtectedRoute>} />
  *   <Route path="/quiz" element={<ProtectedRoute requireTerms><QuizPage /></ProtectedRoute>} />
  */
-export default function ProtectedRoute({ children, requireTerms = false }) {
+export default function ProtectedRoute({
+  children,
+  requireTerms = false,
+  adminOnly = false,
+}) {
   const location = useLocation();
-  const isInitialized = useSelector(selectIsInitialized);
+  // const isInitialized = useSelector(selectIsInitialized);
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const hasAcceptedTerms = useSelector(selectHasAcceptedTerms);
-
+  const user = useSelector(selectUser);
   // Still bootstrapping — show spinner instead of flashing login
   // if (!isInitialized) return <FullPageSpinner />;
 
@@ -40,10 +44,16 @@ export default function ProtectedRoute({ children, requireTerms = false }) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // Logged in but hasn't accepted terms → redirect to terms page
-  if (requireTerms && !hasAcceptedTerms) {
-    return <Navigate to="/terms" state={{ from: location }} replace />;
+  if (adminOnly) {
+    if (user.role !== "admin") {
+      return <Navigate to="/login" state={{ from: location }} replace />;
+    }
   }
+
+  // Logged in but hasn't accepted terms → redirect to terms page
+  // if (requireTerms && !hasAcceptedTerms) {
+  //   return <Navigate to="/terms" state={{ from: location }} replace />;
+  // }
 
   return children;
 }

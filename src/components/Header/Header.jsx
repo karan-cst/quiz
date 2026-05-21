@@ -1,4 +1,6 @@
 import { Menu, X, BookOpen } from "lucide-react";
+import { selectUser } from "../../store/slices/authSlice";
+import { useSelector } from "react-redux";
 
 export default function Header({
   completedCount,
@@ -7,6 +9,7 @@ export default function Header({
   onMenuToggle,
   isSidebarOpen,
 }) {
+  const user = useSelector(selectUser);
   const progressPercent = Math.round((completedCount / totalModules) * 100);
 
   return (
@@ -29,7 +32,7 @@ export default function Header({
           {/* <span className="text-brand font-extrabold">SAFE</span>
             <span className="text-ink-primary font-bold">LEARN</span> */}
 
-          <img src="../../../public/logo.png" width={100} alt="" />
+          <img src="../../../public/logo.png" width={140} alt="" />
           {/* </span> */}
         </div>
       </div>
@@ -64,9 +67,14 @@ export default function Header({
         </div>
       </div> */}
       <div className="px-4 py-3 flex flex-1 justify-end">
-        <p className="text-[16px] font-bold text-ink-muted text-end">
-          Dr. Karan S Jain
-        </p>
+        <div className="gird gird-col-1">
+          <p className="text-[16px] font-bold text-ink-muted text-end">
+            {user?.full_name}
+          </p>
+          <p className="text-[13px] font-semibold text-ink-muted text-end">
+            {user?.email}
+          </p>
+        </div>
       </div>
     </header>
   );
