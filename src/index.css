@@ -1,0 +1,137 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: "DM Sans", sans-serif;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #e2e8f0;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply w-full py-3.5 px-6 bg-brand text-white font-syne font-bold text-sm tracking-wide rounded-xl hover:bg-brand-dark active:scale-[0.98] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-brand/40;
+  }
+
+  .btn-secondary {
+    @apply py-2.5 px-5 bg-white border border-surface-border text-ink-secondary font-syne text-sm rounded-lg hover:bg-surface-hover hover:border-ink-muted active:scale-[0.98] transition-all duration-150 focus:outline-none;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-surface-hover transition-all duration-150 focus:outline-none;
+  }
+
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-xl shadow-sm;
+  }
+
+  .section-label {
+    @apply text-[10px] font-semibold text-ink-muted tracking-[1.8px] uppercase flex items-center gap-2 mb-3;
+  }
+}
+
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background-color: #f0a500;
+  border-radius: 999px;
+  flex-shrink: 0;
+} */
+
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-family: "DM Sans", sans-serif;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #21262d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply w-full py-3.5 px-6 bg-brand text-surface font-syne font-bold text-sm tracking-wide rounded-xl hover:bg-brand-dark active:scale-[0.98] transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-brand/40;
+  }
+  .btn-secondary {
+    @apply py-2.5 px-5 bg-transparent border border-surface-muted text-ink-secondary font-syne text-sm rounded-lg hover:bg-surface-hover hover:border-ink-muted active:scale-[0.98] transition-all duration-150 focus:outline-none;
+  }
+  .btn-icon {
+    @apply p-2 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-surface-hover transition-all duration-150 focus:outline-none;
+  }
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-xl;
+  }
+  .section-label {
+    @apply text-[10px] font-semibold text-ink-muted tracking-[1.8px] uppercase flex items-center gap-2 mb-3;
+  }
+}
+
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  border-radius: 999px;
+  /* background-color: #f0a500; */
+  background-color: #045287;
+  flex-shrink: 0;
+}
