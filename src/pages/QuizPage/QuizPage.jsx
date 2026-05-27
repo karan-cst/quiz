@@ -11,6 +11,7 @@ import {
   selectActiveModuleId,
   selectModulesLoading,
   selectCompletedCount,
+  selectCourseProgress,
 } from "../../store/slices/moduleSlice.js";
 import { resetQuiz } from "../../store/slices/quizSlice.js";
 // import { modules } from "../../data/modules";
@@ -21,7 +22,7 @@ export default function QuizPage() {
   const activeMod = useSelector(selectActiveModule);
   const activeModuleId = useSelector(selectActiveModuleId);
   const isLoading = useSelector(selectModulesLoading);
-  const completedCount = useSelector(selectCompletedCount);
+  const progress = useSelector(selectCourseProgress);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
@@ -72,7 +73,7 @@ export default function QuizPage() {
   return (
     <div className="flex flex-col h-dvh overflow-hidden bg-surface">
       <Header
-        completedCount={completedCount}
+        completedCount={progress?.completed_modules}
         totalModules={modules.length}
         activeModule={activeMod}
         onMenuToggle={() => setIsSidebarOpen((o) => !o)}
@@ -85,13 +86,13 @@ export default function QuizPage() {
             onSelect={handleSelectModule}
             isOpen={isSidebarOpen}
             onClose={() => setIsSidebarOpen(false)}
-            completedCount={completedCount}
+            completedCount={progress?.completed_modules}
             totalModules={modules?.length || 0}
             modules={modules}
           />
           {/* Main content */}
           <main className="flex-1 overflow-y-auto">
-            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3">
               <ModuleView
                 key={activeModuleId} // remount on module change to reset quiz state
                 mod={activeMod}

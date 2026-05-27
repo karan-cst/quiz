@@ -29,7 +29,7 @@ function FullPageSpinner() {
 export default function ProtectedRoute({
   children,
   requireTerms = false,
-  adminOnly = false,
+  requireAdmin = false,
 }) {
   const location = useLocation();
   // const isInitialized = useSelector(selectIsInitialized);
@@ -44,11 +44,20 @@ export default function ProtectedRoute({
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (adminOnly) {
-    if (user.role !== "admin") {
-      return <Navigate to="/login" state={{ from: location }} replace />;
-    }
+  // Admin-only route — non-admins go to /quiz
+  if (requireAdmin && user?.role !== "admin") {
+    return <Navigate to="/quiz" replace />;
   }
+
+  // Regular user hitting /admin → redirect to /quiz
+  if (!requireAdmin && user?.role === "admin") {
+    return <Navigate to="/admin" replace />;
+  }
+
+  // Must accept T&C first
+  // if (requireTerms && !hasAcceptedTerms) {
+  //   return <Navigate to="/terms" state={{ from: location }} replace />;
+  // }
 
   // Logged in but hasn't accepted terms → redirect to terms page
   // if (requireTerms && !hasAcceptedTerms) {

@@ -39,7 +39,7 @@ export default function Header({
 
       {/* Center — Module title (md+) */}
       <div className="hidden md:flex flex-1 justify-center">
-        <p className="text-xs text-ink-muted font-medium truncate max-w-[240px]">
+        <p className="text-xs text-ink-muted font-medium truncate max-w-[340px]">
           {activeModule
             ? `Module ${activeModule.id}: ${activeModule.title}`
             : "Course Overview"}

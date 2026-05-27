@@ -158,7 +158,6 @@ export default function ModuleView({ mod, hasNextModule, onNextModule }) {
       </div>
     );
   };
-
   return (
     <div className="animate-fade-in">
       {/* Module header */}
@@ -187,6 +186,8 @@ export default function ModuleView({ mod, hasNextModule, onNextModule }) {
         duration={mod.video_duration_label}
         moduleId={mod.id}
         onProgress={handleVideoProgress}
+        videoSrc={mod.video_url}
+        resumeFrom={mod?.progress?.video_progress_secs}
       />
 
       {/* Transcript */}
